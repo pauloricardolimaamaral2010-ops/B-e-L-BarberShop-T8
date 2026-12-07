@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel — {{ nome_est }}</title>
+  <link rel="icon" href="/static/img/favicon.png">
+  <link rel="stylesheet" href="/static/css/painel.css">
+</head>
+<body>
+  <div class="painel">
+    <header class="painel-header">
+      <a class="painel-brand" href="/painel/dashboard">
+        <img src="/static/img/logo.png" alt="{{ nome_est }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+        <span>{{ nome_est }}</span>
+      </a>
+      <div class="painel-header-actions">
+        <button class="icon-btn notif-bell" id="notifBell" aria-label="Notificações">
+          🔔<span class="notif-badge" id="notifBadge" hidden>0</span>
+        </button>
+        <a class="btn-visitante" href="/">Visitar site</a>
+        <a class="btn-sair" href="/painel/sair">Sair</a>
+      </div>
+    </header>
+    <div class="painel-layout">
+      <aside class="painel-sidebar">
+        <nav>
+          {% for href, label, icon in menu_items %}
+            <a class="{% if request.path == href or request.path.startswith(href + '/') %}active{% endif %}"
+               href="{{ href }}" title="{{ label }}">{{ icon }} {{ label }}</a>
+          {% endfor %}
+        </nav>
+      </aside>
+      <main class="painel-main">
+        <div class="painel-main-inner" data-painel-page="{{ secao }}">
+          {% block conteudo %}{% endblock %}
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="painel-modal" id="painelModal" hidden>
+    <div class="painel-modal-backdrop" id="painelModalBackdrop"></div>
+    <div class="painel-modal-box">
+      <div class="painel-modal-head">
+        <h3 id="painelModalTitle"></h3>
+        <button class="painel-modal-close" id="painelModalClose">×</button>
+      </div>
+      <div class="painel-modal-body" id="painelModalBody"></div>
+    </div>
+  </div>
+
+  <div class="painel-toast" id="painelToast" hidden></div>
+
+  <script src="/static/js/painel.js"></script>
+</body>
+</html>

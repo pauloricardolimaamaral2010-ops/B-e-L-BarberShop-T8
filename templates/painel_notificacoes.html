@@ -1,0 +1,17 @@
+{% extends "painel_base.html" %}
+{% block conteudo %}
+<div class="page-header">
+  <h1>Notificações</h1>
+  <div class="toolbar">
+    <button class="btn btn-secondary" id="marcarTodasLidas">Marcar todas como lidas</button>
+  </div>
+</div>
+<div class="table-wrap">
+  <table class="table" id="notificacoesTable">
+    <thead>
+      <tr><th>Data/Hora</th><th>Tipo</th><th>Mensagem</th><th></th></tr>
+    </thead>
+    <tbody id="notificacoesBody"></tbody>
+  </table>
+</div>
+{% endblock %}

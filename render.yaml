@@ -1,0 +1,52 @@
+# B&L Barbershop — Render blueprint
+#
+# 1. Envie esta pasta para um repositório no GitHub.
+# 2. No Render → Dashboard → Blueprints → New Blueprint Instance → escolha o repositório → Apply.
+# 3. Ajuste ADMIN_SENHA com uma senha forte (nunca deixe a senha padrão em produção).
+#
+# Banco de dados: PostgreSQL do Render (persistente). Se o PostgreSQL grátis não
+# estiver disponível na sua conta, crie um PostgreSQL manualmente e aponte
+# DATABASE_URL. Sem DATABASE_URL, o app usa SQLite em instance/bl-barbershop.db
+# (não persiste em serviços com disco efêmero como o free tier do Render!).
+
+services:
+  - type: web
+    name: Bl-Barbershop
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT"
+    healthCheckPath: /healthz
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_SENHA
+        value: Bruno
+      - key: DATABASE_URL
+        fromDatabase:
+          name: BlBarbershopDB
+          property: connectionString
+      # Notificações opcionais por e-mail (SMTP) — nada é enviado se vazio.
+      # - key: MAIL_SMTP_HOST
+      #   value: "smtp.exemplo.com"
+      # - key: MAIL_SMTP_PORT
+      #   value: "465"
+      # - key: MAIL_SMTP_USER
+      #   sync: false
+      # - key: MAIL_SMTP_PASSWORD
+      #   sync: false
+      # - key: MAIL_FROM
+      #   value: "agendamentos@blbarbershop.local"
+      # Notificações opcionais por WhatsApp (Twilio) — nada é enviado se vazio.
+      # - key: TWILIO_ACCOUNT_SID
+      #   sync: false
+      # - key: TWILIO_AUTH_TOKEN
+      #   sync: false
+      # - key: TWILIO_WHATSAPP_FROM
+      #   value: "whatsapp:+14155238886"
+
+databases:
+  - name: BlBarbershopDB
+    databaseName: bl_barbershop
+    user: bl_barbershop
+    plan: free

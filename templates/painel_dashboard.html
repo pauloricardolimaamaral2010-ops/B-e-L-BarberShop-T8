@@ -1,0 +1,41 @@
+{% extends "painel_base.html" %}
+{% block conteudo %}
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p class="muted">Painel administrativo do {{ nome_est }}.</p>
+</div>
+<div class="kpis">
+  <div class="kpi"><span class="kpi-num">{{ stats.agendamentos_hoje }}</span><span class="kpi-label">Agendamentos hoje</span></div>
+  <div class="kpi"><span class="kpi-num">{{ stats.proximos }}</span><span class="kpi-label">Próximos atendimentos</span></div>
+  <div class="kpi"><span class="kpi-num">{{ stats.pendentes }}</span><span class="kpi-label">Pendentes</span></div>
+  <div class="kpi"><span class="kpi-num">{{ stats.confirmados }}</span><span class="kpi-label">Confirmados</span></div>
+  <div class="kpi"><span class="kpi-num">{{ stats.recusados }}</span><span class="kpi-label">Recusados</span></div>
+  <div class="kpi"><span class="kpi-num">{{ stats.cancelados }}</span><span class="kpi-label">Cancelados</span></div>
+  <div class="kpi"><span class="kpi-num">{{ stats.concluidos }}</span><span class="kpi-label">Concluídos</span></div>
+  <div class="kpi"><span class="kpi-num">{{ stats.clientes_total }}</span><span class="kpi-label">Clientes cadastrados</span></div>
+  <div class="kpi"><span class="kpi-num">{{ stats.barbeiros_ativos }}</span><span class="kpi-label">Barbeiros ativos</span></div>
+  <div class="kpi"><span class="kpi-num">R$ {{ stats.faturamento_estimado_hoje }}</span><span class="kpi-label">Faturamento estimado (hoje)</span></div>
+  <div class="kpi"><span class="kpi-num">R$ {{ stats.faturamento_semana }}</span><span class="kpi-label">Faturamento (semana)</span></div>
+</div>
+<div class="charts">
+  <h2>Agendamentos por dia (últimos 7 dias)</h2>
+  {{ svg_agendamentos_dias }}
+  <h2>Agendamentos por status</h2>
+  {{ svg_status }}
+  <h2>Clientes (mês mais recentes)</h2>
+  {{ svg_clientes_mes }}
+</div>
+{% if stats.proximos_lista %}
+<div class="card">
+  <h2>Próximos atendimentos</h2>
+  <table class="table">
+    <thead><tr><th>ID</th><th>Cliente</th><th>Serviço</th><th>Barbeiro</th><th>Data</th><th>Horário</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for a in stats.proximos_lista %}
+        <tr><td>{{ a.id }}</td><td>{{ a.nome }}</td><td>{{ a.servico }}</td><td>{{ a.barbeiro }}</td><td>{{ a.data }}</td><td>{{ a.hora }}</td><td><span class="status-pill">{{ a.status }}</span></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

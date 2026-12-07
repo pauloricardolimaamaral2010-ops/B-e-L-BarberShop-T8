@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agende seu horário na {{ nome_est }}: catálogo de serviços, barbeiros e horários.">
+  <title>{% block titulo %}{{ nome_est }} — Agende seu horário{% endblock %}</title>
+  <link rel="icon" href="/static/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700;inter:300,400,500,600" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/public.css">
+  <style>
+    :root {
+      --bg: {{ cor_fundo }};
+      --fg: {{ cor_texto_primario }};
+      --muted: {{ cor_muted }};
+      --card: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent: {{ cor_barra }};
+      --accent2: {{ cor_acento }};
+      --whatsapp: {{ cor_whatsapp }};
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="topo-container">
+      <a class="logo" href="/" aria-label="{{ nome_est }}">
+        <img src="/static/img/logo.png" alt="Logo {{ nome_est }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+        <span class="logo-text">{{ nome_est }}</span>
+      </a>
+      <nav class="menu" id="menuPrincipal">
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#barbeiros">Barbeiros</a></li>
+          <li><a href="#horario">Horário</a></li>
+          <li><a href="#localizacao">Contato</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+        </ul>
+        <div class="topo-actions">
+          <a class="btn btn-whatsapp" href="{{ whatsapp_link }}" target="_blank" rel="noopener"
+             aria-label="Conversar no WhatsApp">WhatsApp</a>
+          <a class="btn btn-primary" href="/agenda-publica">Agende agora</a>
+        </div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">☰</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    {% block conteudo %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <img src="/static/img/logo.png" alt="{{ nome_est }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+        <span class="footer-name">{{ nome_est }}</span>
+        <p class="footer-desc">{{ descricao }}</p>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          {% for s in servicos[:5] %}
+            <li><a href="#servicos">{{ s.nome }}</a></li>
+          {% endfor %}
+          <li><a href="#servicos">Ver catálogo completo</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="{{ whatsapp_link }}" target="_blank" rel="noopener">WhatsApp: {{ telefone }}</a></li>
+          <li>{{ endereco }}</li>
+          <li>{{ cidade }} - {{ estado }}</li>
+          <li><a href="{{ google_maps_url }}" target="_blank" rel="noopener">Abrir no Google Maps</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Painel</h4>
+        <ul>
+          <li><a href="/painel/login">Área Administrativa</a></li>
+          <li><a href="/agenda-publica">Agendar horário</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© {{ nome_est }} · Barbearia Premium · {{ horario_txt }}</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="stickyCta">
+    <a class="btn btn-primary" href="/agenda-publica">Agende agora</a>
+  </div>
+
+  <script src="/static/js/public.js"></script>
+</body>
+</html>

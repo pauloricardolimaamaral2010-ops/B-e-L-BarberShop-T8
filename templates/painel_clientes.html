@@ -1,0 +1,21 @@
+{% extends "painel_base.html" %}
+{% block conteudo %}
+<div class="page-header">
+  <h1>Clientes</h1>
+  <div class="toolbar">
+    <form class="filtros" id="clientesForm" method="get" action="/painel/clientes">
+      <input type="text" name="q" id="buscaCliente" placeholder="Nome, telefone ou e-mail"
+             value="{{ request.args.get('q', '') }}" autocomplete="off">
+      <button class="btn btn-primary" type="submit">Buscar</button>
+    </form>
+  </div>
+</div>
+<div class="table-wrap">
+  <table class="table" id="clientesTable">
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>Telefone</th><th>WhatsApp</th><th>E-mail</th><th>Último agendamento</th><th>Último status</th><th>Ações</th></tr>
+    </thead>
+    <tbody id="clientesBody"></tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block titulo %}{{ nome_est }} — Barbearia Premium{% endblock %}
+
+{% block conteudo %}
+<section class="hero">
+  <img class="hero-image" src="/static/img/banner.png" alt="{{ nome_est }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+  <div class="hero-overlay"></div>
+  <div class="hero-content container">
+    <p class="hero-kicker">Barbearia Premium</p>
+    <h1 class="hero-title">{{ nome_est }}</h1>
+    <p class="hero-subtitle">{{ descricao }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/agenda-publica">Agende agora →</a>
+      <a class="btn btn-secondary" href="#servicos">Ver catálogo</a>
+    </div>
+    <div class="hero-meta">
+      <span class="meta-chip">{{ horario_txt }}</span>
+      <span class="meta-chip">📍 {{ endereco }}, {{ cidade }} - {{ estado }}</span>
+    </div>
+  </div>
+</section>
+
+<section id="sobre" class="section container fade-in">
+  <div class="secao-header">
+    <p class="secao-kicker">Sobre a Barbearia</p>
+    <h2>Apresentação da Barbearia</h2>
+    <p class="secao-sub">{{ descricao }}</p>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p class="about-lead">
+        Localizada em {{ endereco }}, {{ cidade }} - {{ estado }},
+        {{ nome_est }} oferece um atendimento personalizado, um time de barbeiros
+        especializados e um ambiente pensado para o seu conforto. Sem filas,
+        horários organizados e um catálogo cuidadoso dos nossos serviços.
+      </p>
+      <p class="about-cta"><a class="btn btn-primary" href="/agenda-publica">Quero marcar um horário</a></p>
+    </div>
+    <div class="about-photos">
+      {% for f in galeria[:4] %}
+        <img class="about-photo" loading="lazy" decoding="async" src="/static/{{ f }}" alt="{{ nome_est }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="galeria" class="section container fade-in">
+  <div class="secao-header">
+    <p class="secao-kicker">Galeria</p>
+    <h2>Galeria de Fotografias</h2>
+    <p class="secao-sub">Conheça o ambiente, os barbeiros e os serviços da {{ nome_est }}.</p>
+  </div>
+  <div class="galeria-grid" id="galeriaGrid">
+    {% for f in galeria %}
+      <button class="galeria-item fade-in" data-img="{{ f }}">
+        <img loading="lazy" decoding="async" src="/static/{{ f }}" alt="{{ nome_est }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+      </button>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fechar">×</button>
+  <img class="lightbox-img" id="lightboxImg" alt="" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<section id="servicos" class="section container fade-in">
+  <div class="secao-header">
+    <p class="secao-kicker">Catálogo</p>
+    <h2>Catálogo de Serviços</h2>
+    <p class="secao-sub">Preços, duração e detalhes de cada serviço.</p>
+  </div>
+  <div class="servicos-grid">
+    {% for s in servicos %}
+      <article class="servico-card fade-in">
+        {% if s.fotos %}
+          <img class="servico-card-img" loading="lazy" decoding="async" src="/static/{{ s.fotos[0] }}" alt="{{ s.nome }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+        {% endif %}
+        <div class="servico-card-body">
+          <h3 class="servico-name">{{ s.nome }}</h3>
+          <p class="servico-meta">
+            <span class="servico-price">{{ s.preco|moeda }}</span> · {{ s.duracao_min }} min
+            {% if s.descricao %}· {{ s.descricao }}{% endif %}
+          </p>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="barbeiros" class="section container fade-in">
+  <div class="secao-header">
+    <p class="secao-kicker">Equipe</p>
+    <h2>Nossos Barbeiros</h2>
+    <p class="secao-sub">Profissionais especializados da {{ nome_est }}.</p>
+  </div>
+  <div class="barbeiros-grid">
+    {% for b in barbeiros %}
+      <article class="barber-card fade-in">
+        {% if b.fotos %}
+          <img class="barber-card-img" loading="lazy" decoding="async" src="/static/{{ b.fotos[0] }}" alt="{{ b.nome }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+        {% endif %}
+        <div class="barber-card-body">
+          <h3 class="barber-name">{{ b.nome }}</h3>
+          <div class="barber-tags">
+            {% for svc in b.servicos[:6] %}
+              <span class="tag">{{ svc }}</span>
+            {% endfor %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="horario" class="section container fade-in">
+  <div class="secao-header">
+    <p class="secao-kicker">Horários</p>
+    <h2>Horário de Funcionamento</h2>
+  </div>
+  <div class="horario-table-wrap">
+    <table class="horario-table">
+      <thead>
+        <tr><th>Dia</th><th>Abertura</th><th>Fechamento</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for h in tabela_horarios %}
+          <tr>
+            <td>{{ h.dia }}</td>
+            <td>{{ h.abertura }}</td>
+            <td>{{ h.fechamento }}</td>
+            <td><span class="status-pill status-{{ h.status.lower() }}">{{ h.status }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="localizacao" class="section container fade-in">
+  <div class="secao-header">
+    <p class="secao-kicker">Contato</p>
+    <h2>Localização e Contato</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <strong>Endereço</strong>
+      <p>{{ endereco }}<br>{{ cidade }} - {{ estado }}</p>
+    </div>
+    <div class="contact-item">
+      <strong>Telefone</strong>
+      <p><a href="tel:{{ telefone }}">{{ telefone }}</a></p>
+    </div>
+    <div class="contact-item">
+      <strong>Funcionamento</strong>
+      <p>{{ horario_txt }}</p>
+    </div>
+    <div class="contact-item">
+      <strong>WhatsApp</strong>
+      <p><a class="btn btn-whatsapp" href="{{ whatsapp_link }}" target="_blank" rel="noopener">Conversar no WhatsApp</a></p>
+    </div>
+  </div>
+  <p class="map-link"><a href="{{ google_maps_url }}" target="_blank" rel="noopener">Abrir no Google Maps</a></p>
+</section>
+
+<section id="avaliacoes" class="section container fade-in">
+  <div class="secao-header">
+    <p class="secao-kicker">Avaliações</p>
+    <h2>Avaliações e Depoimentos</h2>
+  </div>
+  {% if avaliacoes %}
+    <div class="reviews-grid">
+      {% for a in avaliacoes %}
+        <article class="review-card fade-in">
+          <div class="review-stars">{{ "★" * a.estrelas }}</div>
+          <p class="review-text">{{ a.texto }}</p>
+          <cite class="review-name">{{ a.cliente_nome or "Cliente" }}</cite>
+          <time class="review-date">{{ a.criada_em[:10] if a.criada_em else "" }}</time>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">Ainda não há avaliações registradas.</p>
+  {% endif %}
+</section>
+{% endblock %}

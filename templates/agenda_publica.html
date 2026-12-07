@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agende seu horário — {{ nome_est }}</title>
+  <link rel="icon" href="/static/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link href="https://fonts.bunny.net/css?family=poppins:300,400,500,600,700;inter:300,400,500,600" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/public.css">
+  <style>
+    :root {
+      --bg: {{ cor_fundo }};
+      --fg: {{ cor_texto_primario }};
+      --muted: {{ cor_muted }};
+      --accent: {{ cor_barra }};
+      --accent2: {{ cor_acento }};
+      --whatsapp: {{ cor_whatsapp }};
+    }
+  </style>
+</head>
+<body>
+  <div class="wizard-shell">
+    <header class="wizard-topo">
+      <a class="logo" href="/">
+        <img src="/static/img/logo.png" alt="{{ nome_est }}" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+        <span class="logo-text">{{ nome_est }}</span>
+      </a>
+      <a class="wizard-back" href="/">← Voltar à página inicial</a>
+    </header>
+
+    <section class="wizard-header">
+      <h1 class="wizard-title">Agende seu horário</h1>
+      <p class="wizard-sub">Escolha o serviço, o barbeiro, a data e o horário. Sem filas.</p>
+      <div class="wizard-progress-wrap">
+        <div class="wizard-progress">
+          <div class="wizard-progress-fill" id="wizardFill" style="width: 20%;"></div>
+        </div>
+        <span class="wizard-progress-label" id="wizardLabel">Passo 1 de 5</span>
+      </div>
+    </section>
+
+    <main class="wizard-content">
+      <div class="wizard-step" id="passoContent"></div>
+    </main>
+
+    <footer class="wizard-actions" id="wizardActions"></footer>
+  </div>
+
+  <script src="/static/js/agenda_publica.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Confirmação de agendamento — {{ nome_est }}{% endblock %}
+
+{% block conteudo %}
+<div class="container confirm-page">
+  <div class="confirm-box fade-in">
+    <div class="confirm-check">✅</div>
+    <h1>Seu agendamento foi confirmado!</h1>
+    <dl class="confirm-details">
+      <div class="confirm-row">
+        <dt>Serviço</dt>
+        <dd>{{ ag.servico }} <span class="moeda">({{ ag.preco|moeda }})</span></dd>
+      </div>
+      <div class="confirm-row"><dt>Barbeiro</dt><dd>{{ ag.barbeiro }}</dd></div>
+      <div class="confirm-row"><dt>Data</dt><dd>{{ ag.data_txt }}</dd></div>
+      <div class="confirm-row"><dt>Horário</dt><dd>{{ ag.hora }}</dd></div>
+      <div class="confirm-row"><dt>Cliente</dt><dd>{{ ag.nome }} — {{ ag.telefone }}</dd></div>
+      <div class="confirm-row">
+        <dt>WhatsApp</dt>
+        <dd><a href="{{ whatsapp_link }}">{{ ag.whatsapp or ag.telefone }}</a></dd>
+      </div>
+    </dl>
+    <p class="confirm-note">Apresente este horário no seu atendimento.</p>
+    <div class="confirm-actions">
+      <a class="btn btn-primary" href="/">Voltar à página inicial</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

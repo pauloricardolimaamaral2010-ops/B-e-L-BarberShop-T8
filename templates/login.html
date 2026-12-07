@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar no Painel — {{ nome_est }}</title>
+  <link rel="icon" href="/static/img/favicon.png">
+  <link rel="stylesheet" href="/static/css/painel.css">
+</head>
+<body class="login-page">
+  <div class="login-box">
+    <img src="/static/img/logo.png" alt="{{ nome_est }}" class="login-logo" onerror="this.onerror=null;this.src='/static/img/placeholder.png';">
+    <h1>Painel Administrativo</h1>
+    <p class="login-sub">Acesso ao painel do {{ nome_est }}.</p>
+    {% if erro %}
+      <p class="login-error">{{ erro }}</p>
+    {% endif %}
+    <form method="post" action="/painel/entrar" class="login-form">
+      <label>Senha</label>
+      <input type="password" name="senha" id="senhaInput" autofocus autocomplete="current-password"
+             placeholder="Informe a senha">
+      <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+    <p class="login-hint">Defina <code>ADMIN_SENHA</code> antes de publicar.</p>
+  </div>
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

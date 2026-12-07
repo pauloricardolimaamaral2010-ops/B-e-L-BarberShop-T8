@@ -1,0 +1,33 @@
+{% extends "painel_base.html" %}
+{% block conteudo %}
+<div class="page-header">
+  <h1>Agendamentos</h1>
+  <div class="toolbar">
+    <button class="btn btn-primary" id="novoAgendamentoBtn">+ Novo agendamento</button>
+  </div>
+</div>
+<div class="toolbar" id="toolbarFiltros">
+  <form class="filtros" id="filtrosForm">
+    <select name="status" id="filtroStatus">
+      <option value="">Todos os status</option>
+      {% for s in ["confirmado", "pendente", "recusado", "cancelado", "concluido"] %}
+        <option{% if request.args.get("status") == s %} selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <select name="barbeiro" id="filtroBarber"></select>
+    <input type="date" name="data_inicio" id="filtroDataInicio" value="{{ request.args.get('data_inicio', '') }}">
+    <input type="date" name="data_fim" id="filtroDataFim" value="{{ request.args.get('data_fim', '') }}">
+    <input type="text" name="q" id="filtroQ" placeholder="Cliente" value="{{ request.args.get('q', '') }}">
+    <button class="btn btn-primary" type="submit">Filtrar</button>
+    <button class="btn btn-secondary" type="button" id="limparFiltros">Limpar</button>
+  </form>
+</div>
+<div class="table-wrap">
+  <table class="table" id="agendamentosTable">
+    <thead>
+      <tr><th>ID</th><th>Cliente</th><th>Telefone</th><th>Serviço</th><th>Barbeiro</th><th>Data</th><th>Horário</th><th>Status</th><th>Ações</th></tr>
+    </thead>
+    <tbody id="agendamentosBody"><tr class="loading"><td colspan="9">Carregando…</td></tr></tbody>
+  </table>
+</div>
+{% endblock %}

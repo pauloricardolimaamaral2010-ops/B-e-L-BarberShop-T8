@@ -1,0 +1,66 @@
+{% extends "painel_base.html" %}
+{% block conteudo %}
+<div class="page-header">
+  <h1>Configurações</h1>
+  <p class="muted">Horário de funcionamento, feriados, pausas e regras de agendamento.</p>
+</div>
+<form class="card form-card" id="configForm">
+  <div class="form-row">
+    <div class="form-group">
+      <label>Dias da semana funcionando</label>
+      <div class="dia-toggles" id="diaToggles"></div>
+      <small class="muted">0=Seg · 1=Ter · 2=Qua · 3=Qui · 4=Sex · 5=Sáb · 6=Dom</small>
+    </div>
+  </div>
+  <div class="form-row form-row-2">
+    <div class="form-group">
+      <label>Horário de abertura</label>
+      <input type="time" id="horarioAbertura" required>
+    </div>
+    <div class="form-group">
+      <label>Horário de fechamento</label>
+      <input type="time" id="horarioFechamento" required>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Pausas (aplicam aos dias de funcionamento)</label>
+      <div id="pausasList"></div>
+      <button type="button" class="btn btn-secondary" id="addPausa">+ Adicionar pausa</button>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Feriados</label>
+      <div id="feriadosList"></div>
+      <button type="button" class="btn btn-secondary" id="addFeriado">+ Adicionar feriado</button>
+      <small class="muted">Dias fechados por feriado/folga.</small>
+    </div>
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label>Datas bloqueadas</label>
+      <div id="bloqueadosList"></div>
+      <button type="button" class="btn btn-secondary" id="addBloqueado">+ Adicionar data bloqueada</button>
+    </div>
+  </div>
+  <div class="form-row form-row-2">
+    <div class="form-group">
+      <label>Mínimo de antecedência para agendar (minutos)</label>
+      <input type="number" id="minAdvance" min="0">
+    </div>
+    <div class="form-group">
+      <label>Limite de agendamentos futuros (dias; 0 = sem limite)</label>
+      <input type="number" id="futuroLimit" min="0">
+    </div>
+    <div class="form-group">
+      <label>Cancelamento: quantos minutos antes do início? (0 = até o início)</label>
+      <input type="number" id="cancelBefore" min="0">
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit" id="salvarConfig">Salvar configurações</button>
+    <span class="toast-inline" id="configMsg" hidden></span>
+  </div>
+</form>
+{% endblock %}

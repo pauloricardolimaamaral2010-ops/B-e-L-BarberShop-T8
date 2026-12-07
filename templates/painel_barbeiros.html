@@ -1,0 +1,17 @@
+{% extends "painel_base.html" %}
+{% block conteudo %}
+<div class="page-header">
+  <h1>Barbeiros</h1>
+</div>
+<div class="toolbar">
+  <button class="btn btn-primary" id="novoBarberBtn">+ Novo barbeiro</button>
+</div>
+<div class="table-wrap">
+  <table class="table" id="barbeirosTable">
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>Foto</th><th>Descrição</th><th>Ativo</th><th>Entrada</th><th>Saída</th><th>Serviços</th><th>Ações</th></tr>
+    </thead>
+    <tbody id="barbeirosBody"></tbody>
+  </table>
+</div>
+{% endblock %}
